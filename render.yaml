@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: stremio-tastematch-addon
+    runtime: node
+    plan: free
+    buildCommand: ""
+    startCommand: node src/server.js
+    healthCheckPath: /health
+    envVars:
+      - key: TMDB_API_KEY
+        sync: false
+      - key: APP_SECRET
+        generateValue: true
+      - key: UPSTASH_REDIS_REST_URL
+        sync: false
+      - key: UPSTASH_REDIS_REST_TOKEN
+        sync: false
